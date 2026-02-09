@@ -1,0 +1,79 @@
+openapi: 3.0.3
+info:
+  title: AI Task Chatbot API
+  description: API for the AI-powered task management chatbot
+  version: 1.0.0
+servers:
+  - url: https://api.example.com
+    description: Production server
+paths:
+  /api/{user_id}/chat:
+    post:
+      summary: Send message to AI chatbot
+      description: Send a natural language message to the AI chatbot and receive a response
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: The ID of the authenticated user
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  description: The user's message in natural language
+                  example: "Add a task to buy groceries"
+                conversation_id:
+                  type: integer
+                  description: Optional ID to continue an existing conversation
+                  example: 123
+              required:
+                - message
+      responses:
+        '200':
+          description: Successful response from the AI chatbot
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  conversation_id:
+                    type: integer
+                    description: ID of the conversation (new or existing)
+                    example: 123
+                  response:
+                    type: string
+                    description: AI's response to the user's message
+                    example: "I've added the task 'buy groceries' to your list."
+                  tool_calls:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        name:
+                          type: string
+                          description: Name of the tool that was called
+                        arguments:
+                          type: object
+                          description: Arguments passed to the tool
+                    description: Array of tools called by the AI agent
+        '401':
+          description: Unauthorized - Invalid or missing JWT token
+        '403':
+          description: Forbidden - User trying to access another user's data
+        '422':
+          description: Unprocessable Entity - Invalid request body
+      security:
+        - BearerAuth: []
+components:
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT

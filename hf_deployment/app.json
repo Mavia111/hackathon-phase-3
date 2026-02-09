@@ -1,0 +1,22 @@
+{
+  "name": "AI Task Chatbot Backend",
+  "description": "An AI-powered task management system that allows users to create, read, update, complete, and delete tasks using natural language.",
+  "tags": [
+    "task-management",
+    "ai-assistant",
+    "natural-language-processing",
+    "huggingface",
+    "openai",
+    "fastapi"
+  ],
+  "title": "AI Task Chatbot Backend",
+  "sdk": "docker",
+  "env": [
+    "NEON_DB_URL",
+    "OPENAI_API_KEY",
+    "HF_ACCESS_TOKEN",
+    "HF_MODEL_NAME",
+    "BETTER_AUTH_SECRET",
+    "JWT_SECRET_KEY"
+  ]
+}

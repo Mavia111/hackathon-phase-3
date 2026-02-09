@@ -1,0 +1,91 @@
+# OpenAPI Specification for Frontend Chat API
+
+openapi: 3.0.0
+info:
+  title: Frontend Chat API
+  version: 1.0.0
+  description: API for frontend chat communication with backend AI assistant for todo management.
+servers:
+  - url: {NEXT_PUBLIC_API_BASE_URL}
+    description: Backend API Server
+
+paths:
+  /api/{user_id}/chat:
+    post:
+      summary: Send a chat message to the AI assistant and manage todos
+      parameters:
+        - in: path
+          name: user_id
+          schema:
+            type: string
+          required: true
+          description: The ID of the user initiating the chat
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  description: The user's chat message
+                  example: "Add a task to buy groceries"
+                conversation_id:
+                  type: string
+                  format: uuid
+                  nullable: true
+                  description: Optional ID of the ongoing conversation
+                  example: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+              required:
+                - message
+      responses:
+        '200':
+          description: Successful response from the AI assistant
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  response:
+                    type: string
+                    description: The AI assistant's response
+                    example: "I've added 'buy groceries' to your tasks."
+                  conversation_id:
+                    type: string
+                    format: uuid
+                    description: The ID of the current conversation
+                    example: "a1b2c3d4-e5f6-7890-1234-567890abcdef"
+                required:
+                  - response
+                  - conversation_id
+        '401':
+          description: Unauthorized - Missing or invalid JWT token
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: "Not authenticated"
+        '403':
+          description: Forbidden - JWT user_id does not match route user_id
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: "Unauthorized user for this resource"
+        '500':
+          description: Internal Server Error
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  detail:
+                    type: string
+                    example: "An unexpected error occurred"

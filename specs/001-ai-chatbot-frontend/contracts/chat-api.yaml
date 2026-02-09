@@ -1,0 +1,67 @@
+openapi: 3.0.0
+info:
+  title: AI Chatbot Frontend API Contract
+  version: 1.0.0
+  description: API contract for frontend-backend communication in the AI Chatbot application
+
+paths:
+  /api/{user_id}/chat:
+    post:
+      summary: Send a message to the AI chatbot and receive a response
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          description: The ID of the authenticated user
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                message:
+                  type: string
+                  description: The user's message to send to the AI
+                conversation_id:
+                  type: integer
+                  description: Optional conversation ID to continue an existing conversation
+              required:
+                - message
+      responses:
+        '200':
+          description: Successful response from the AI
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  conversation_id:
+                    type: integer
+                    description: The ID of the conversation
+                  response:
+                    type: string
+                    description: The AI's response to the user's message
+                  tool_calls:
+                    type: array
+                    items:
+                      type: object
+                    description: Any tool calls made by the AI during processing
+        '401':
+          description: Unauthorized - Invalid or missing JWT token
+        '500':
+          description: Internal server error
+      security:
+        - bearerAuth: []
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+security:
+  - bearerAuth: []
